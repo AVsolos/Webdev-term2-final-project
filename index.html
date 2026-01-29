@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trio Lingo - Language Learning App</title>
+    <meta name="description" content="Learn languages the fun way with interactive lessons and quizzes">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"
+        onerror="this.remove()">
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <h1 class="logo">🦉 Trio Lingo</h1>
+            </div>
+            <div class="header-right">
+                <div class="stat" id="streak-display">
+                    <span class="stat-icon">🔥</span>
+                    <span class="stat-value" id="streak-count">0</span>
+                </div>
+                <div class="stat" id="xp-display">
+                    <span class="stat-icon">⭐</span>
+                    <span class="stat-value" id="xp-count">0</span>
+                </div>
+                <div class="stat hearts" id="hearts-display">
+                    <span class="stat-icon">❤️</span>
+                    <span class="stat-value" id="hearts-count">5</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Home Screen -->
+            <section id="home-screen" class="screen active">
+                <div class="welcome-section">
+                    <h2>Welcome back! 👋</h2>
+                    <p>Choose a language to start learning</p>
+                </div>
+                <div class="courses-grid" id="courses-container">
+                    <!-- Courses will be dynamically rendered -->
+                </div>
+            </section>
+
+            <!-- Lessons Screen -->
+            <section id="lessons-screen" class="screen">
+                <button class="back-btn" id="back-to-home">← Back</button>
+                <div class="course-header">
+                    <h2 id="course-title">Spanish</h2>
+                    <div class="course-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="course-progress-fill"></div>
+                        </div>
+                        <span id="course-progress-text">0% Complete</span>
+                    </div>
+                </div>
+                <div class="lessons-list" id="lessons-container">
+                    <!-- Lessons will be dynamically rendered -->
+                </div>
+            </section>
+
+            <!-- Quiz Screen -->
+            <section id="quiz-screen" class="screen">
+                <div class="quiz-header">
+                    <button class="close-btn" id="close-quiz">✕</button>
+                    <div class="quiz-progress-bar">
+                        <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+                    </div>
+                    <div class="quiz-hearts" id="quiz-hearts">
+                        <!-- Hearts rendered dynamically -->
+                    </div>
+                </div>
+                <div class="quiz-content" id="quiz-content">
+                    <!-- Questions rendered dynamically -->
+                </div>
+                <div class="quiz-footer" id="quiz-footer">
+                    <button class="btn btn-check" id="check-answer" disabled>Check</button>
+                </div>
+            </section>
+
+            <!-- Results Screen -->
+            <section id="results-screen" class="screen">
+                <div class="results-content">
+                    <div class="results-icon" id="results-icon">🎉</div>
+                    <h2 id="results-title">Lesson Complete!</h2>
+                    <div class="results-stats">
+                        <div class="result-stat">
+                            <span class="result-label">XP Earned</span>
+                            <span class="result-value" id="xp-earned">+0</span>
+                        </div>
+                        <div class="result-stat">
+                            <span class="result-label">Accuracy</span>
+                            <span class="result-value" id="accuracy">0%</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" id="continue-btn">Continue</button>
+                </div>
+            </section>
+
+            <!-- Game Over Screen -->
+            <section id="gameover-screen" class="screen">
+                <div class="gameover-content">
+                    <div class="gameover-icon">💔</div>
+                    <h2>No Hearts Left!</h2>
+                    <p>Take a break and try again later, or restore your hearts.</p>
+                    <button class="btn btn-primary" id="restore-hearts">Restore Hearts</button>
+                    <button class="btn btn-secondary" id="go-home">Go Home</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Feedback Toast -->
+    <div class="feedback-toast" id="feedback-toast">
+        <div class="feedback-content">
+            <span class="feedback-icon"></span>
+            <span class="feedback-text"></span>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="./js/data.js"></script>
+    <script src="./js/storage.js"></script>
+    <script src="./js/state.js"></script>
+    <script src="./js/ui.js"></script>
+    <script src="./js/quiz.js"></script>
+    <script src="./js/app.js"></script>
+</body>
+
+</html>
